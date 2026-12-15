@@ -25,7 +25,7 @@ class Arr {
     }
 
     this.arr = newArr;
-    this.arr.push(val);
+    this.arr[this.length] = val;
     this.length += 1;
 
     return;
