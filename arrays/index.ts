@@ -40,6 +40,16 @@ export class Arr {
     return this.arr[idx];
   }
 
+  public set(val: number, idx: number) {
+    if (this.length <= idx || idx < 0) {
+      this.throwError(`Index ${idx} is out of bound`);
+      return;
+    }
+
+    this.arr[idx] = val;
+    return;
+  }
+
   public remove(idx: number) {
     if (this.length <= idx || idx < 0) {
       this.throwError(`Index ${idx} is out of bound`);
