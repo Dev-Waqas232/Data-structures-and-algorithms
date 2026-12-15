@@ -3,26 +3,31 @@ class Arr {
   private length: number;
   private cap: number;
 
-  constructor(array: Arr) {
+  constructor(cap: number) {
     this.arr = [];
     this.length = 0;
-    this.cap = array.cap;
+    this.cap = cap;
   }
 
   public append(val: number) {
     if (this.length < this.cap) {
-      this.addIntoArr(val);
+      this.arr.push(val);
+      this.length += 1;
       return;
     }
 
     this.cap *= 2;
 
-    this.addIntoArr(val);
-    return;
-  }
+    let newArr = new Array<number>(this.cap);
 
-  private addIntoArr(val: number) {
+    for (let idx = 0; idx < this.length; idx++) {
+      newArr[idx] = this.arr[idx];
+    }
+
+    this.arr = newArr;
     this.arr.push(val);
     this.length += 1;
+
+    return;
   }
 }
