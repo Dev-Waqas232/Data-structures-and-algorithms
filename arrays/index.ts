@@ -46,7 +46,7 @@ export class Arr {
       return;
     }
 
-    for (let index = idx; index < this.length; index++) {
+    for (let index = idx; index < this.length - 1; index++) {
       this.arr[index] = this.arr[index + 1];
     }
 
