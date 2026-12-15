@@ -1,4 +1,4 @@
-class Arr {
+export class Arr {
   private arr: number[];
   private length: number;
   private cap: number;
@@ -32,7 +32,7 @@ class Arr {
   }
 
   public get(idx: number) {
-    if (this.length <= idx) {
+    if (this.length <= idx || idx < 0) {
       this.throwError(`Index ${idx} is out of bound`);
       return;
     }
@@ -41,7 +41,7 @@ class Arr {
   }
 
   public remove(idx: number) {
-    if (this.length <= idx) {
+    if (this.length <= idx || idx < 0) {
       this.throwError(`Index ${idx} is out of bound`);
       return;
     }
