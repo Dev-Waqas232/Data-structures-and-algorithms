@@ -30,4 +30,31 @@ class Arr {
 
     return;
   }
+
+  public get(idx: number) {
+    if (this.length <= idx) {
+      this.throwError(`Index ${idx} is out of bound`);
+      return;
+    }
+
+    return this.arr[idx];
+  }
+
+  public remove(idx: number) {
+    if (this.length <= idx) {
+      this.throwError(`Index ${idx} is out of bound`);
+      return;
+    }
+
+    for (let index = idx; index < this.length; index++) {
+      this.arr[index] = this.arr[index + 1];
+    }
+
+    this.length -= 1;
+    return;
+  }
+
+  private throwError(msg: string) {
+    throw new Error(msg);
+  }
 }
